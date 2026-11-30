@@ -1,0 +1,8 @@
+resources/inputs/*.txt
+.cpcache/
+.nrepl-port
+.calva/
+.lsp/
+.clj-kondo/.cache/
+.idea/
+*.iml
