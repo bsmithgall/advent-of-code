@@ -1,8 +1,9 @@
 {:paths ["src" "resources"]
  :deps {org.clojure/clojure {:mvn/version "1.12.7"}}
  :aliases
- {:test {:extra-paths ["test"]
-         :extra-deps {io.github.cognitect-labs/test-runner
+ {;; Tests live inline in src/aoc/dayNN.clj
+  :test {:extra-deps {io.github.cognitect-labs/test-runner
                       {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
-         :main-opts ["-m" "cognitect.test-runner"]
-         :exec-fn cognitect.test-runner.api/test}}}
+         :main-opts ["-m" "cognitect.test-runner" "-d" "src" "-r" "aoc\\.day.*"]
+         :exec-fn cognitect.test-runner.api/test
+         :exec-args {:dirs ["src"] :patterns ["aoc\\.day.*"]}}}}
