@@ -20,7 +20,8 @@
   (->>
    input
    str/split-lines
-   (map find-group-size) (reduce +)))
+   (map find-group-size)
+   (reduce +)))
 
 (defn part2 [input]
   (find-group-size (str/replace input #"\s" "")))
