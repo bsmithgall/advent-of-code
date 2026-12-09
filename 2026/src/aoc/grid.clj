@@ -13,3 +13,9 @@
 
 (defn coords-of [grid value]
   (set (for [[k v] (:cells grid) :when (= v value)] k)))
+
+(def offsets {:up [-1 0], :down [1 0], :left [0 -1], :right [0 1]})
+
+(defn move [[r c] dir]
+  (let [[dr dc] (offsets dir)]
+    [(+ r dr) (+ c dc)]))
