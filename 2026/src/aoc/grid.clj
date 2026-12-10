@@ -19,3 +19,5 @@
 (defn move [[r c] dir]
   (let [[dr dc] (offsets dir)]
     [(+ r dr) (+ c dc)]))
+
+(defn neighbors [coord] (map #(move coord %) (keys offsets)))
